@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Souza e Miranda Móveis Novos e Usados</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        orange: {
+                            100: '#FFEDD5',
+                            300: '#FDBA74',
+                            500: '#F97316',
+                            600: '#EA580C',
+                            700: '#C2410C',
+                            800: '#9A3412',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .furniture-card {
+            transition: all 0.3s ease;
+        }
+        .furniture-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .gallery-item {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .gallery-item:hover {
+            opacity: 0.9;
+        }
+        .whatsapp-btn {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        .modal {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="bg-orange-700 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h1 class="text-3xl md:text-4xl font-bold">Souza e Miranda</h1>
+                    <p class="text-lg md:text-xl text-orange-100">Móveis Novos e Usados</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="https://wa.me/5511999999999?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20seus%20móveis" 
+                       class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold flex items-center">
+                        <i class="fab fa-whatsapp text-xl mr-2"></i> Fale no WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-orange-600 text-white">
+        <div class="container mx-auto px-4 py-16 md:py-24">
+            <div class="max-w-3xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Móveis com qualidade para sua família</h2>
+                <p class="text-xl md:text-2xl mb-8">Encontre os melhores móveis novos e usados para sua casa com o melhor custo-benefício</p>
+                <a href="#categories" class="bg-white text-amber-900 hover:bg-amber-100 px-8 py-3 rounded-full font-semibold inline-block">
+                    Ver Catálogo
+                </a>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-gray-50 to-transparent"></div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nossas Categorias</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Kitchen -->
+                <div class="furniture-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Cozinhas" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-orange-700">Cozinhas</h3>
+                        <p class="text-gray-600 mb-4">Conjuntos completos para sua cozinha, novos e seminovos.</p>
+                        <a href="#kitchen-gallery" class="text-orange-600 hover:text-orange-800 font-medium">Ver Galeria →</a>
+                    </div>
+                </div>
+                
+                <!-- Living Room -->
+                <div class="furniture-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Salas de Estar" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-amber-900">Salas de Estar</h3>
+                        <p class="text-gray-600 mb-4">Sofás, poltronas e conjuntos para seu momento de lazer.</p>
+                        <a href="#living-room-gallery" class="text-amber-700 hover:text-amber-900 font-medium">Ver Galeria →</a>
+                    </div>
+                </div>
+                
+                <!-- Bedroom -->
+                <div class="furniture-card bg-white rounded-lg overflow-hidden shadow-md">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80" 
+                         alt="Quartos" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2 text-amber-900">Quartos</h3>
+                        <p class="text-gray-600 mb-4">Camas, guarda-roupas e conjuntos para seu descanso.</p>
+                        <a href="#bedroom-gallery" class="text-amber-700 hover:text-amber-900 font-medium">Ver Galeria →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kitchen Gallery -->
+    <section id="kitchen-gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nossas Cozinhas</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kitchen Item 1 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Cozinha Moderna" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5511999999999?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20cozinha" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kitchen Item 2 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Cozinha Clássica" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5511999999999?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20cozinha" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Kitchen Item 3 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80')">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" 
+                         alt="Cozinha Compacta" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20cozinha" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Living Room Gallery -->
+    <section id="living-room-gallery" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nossas Salas de Estar</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Living Room Item 1 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Sala Moderna" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5511999999999?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20sala%20de%20estar" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Living Room Item 2 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1513519245088-0e12902e5a38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                    <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Sala Clássica" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20sala%20de%20estar" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Living Room Item 3 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                    <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Sala Compacta" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20esta%20sala%20de%20estar" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bedroom Gallery -->
+    <section id="bedroom-gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-amber-900">Nossos Quartos</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Bedroom Item 1 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80')">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1558&q=80" 
+                         alt="Quarto Casal" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20este%20quarto" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bedroom Item 2 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1565538810643-b5bdb714032a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80')">
+                    <img src="https://images.unsplash.com/photo-1565538810643-b5bdb714032a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                         alt="Quarto Solteiro" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20este%20quarto" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Bedroom Item 3 -->
+                <div class="gallery-item relative group overflow-hidden rounded-lg shadow-md" onclick="openModal('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80')">
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1400&q=80" 
+                         alt="Quarto Infantil" class="w-full h-64 object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                        <a href="https://wa.me/5548991146891
+                        
+                        
+                        ?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20este%20quarto" 
+                           class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full font-semibold flex items-center">
+                            <i class="fab fa-whatsapp mr-2"></i> Consultar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section class="py-16 bg-orange-700 text-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-6">Sobre a Souza e Miranda</h2>
+                <p class="text-lg mb-8">
+                    Há mais de 7 anos no mercado, a Souza e Miranda Móveis oferece os melhores móveis novos e usados para sua família. 
+                    Nosso compromisso é com a qualidade, durabilidade e satisfação dos nossos clientes.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-6">
+                    <div class="bg-white text-orange-700 p-6 rounded-lg shadow-md">
+                        <i class="fas fa-home text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Visite Nossa Loja</h3>
+                        <p>Rua são vicente 354 - aririu</p>
+                        <p>Palhoça - SC</p>
+                    </div>
+                    <div class="bg-white text-amber-900 p-6 rounded-lg shadow-md">
+                        <i class="fas fa-clock text-4xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-2">Horário de Funcionamento</h3>
+                        <p>Segunda a Sexta: 8h às 18h</p>
+                        <p>Sábado: 8h às 17h</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp Fixed Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/55991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20seus%20móveis" 
+           class="whatsapp-btn bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-semibold flex items-center shadow-xl">
+            <i class="fab fa-whatsapp text-2xl mr-2"></i> Fale Conosco
+        </a>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center hidden">
+        <div class="relative max-w-4xl w-full p-4">
+            <button onclick="closeModal()" class="absolute -top-12 right-0 text-white text-3xl hover:text-amber-300">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="modalImage" src="" alt="" class="w-full max-h-screen object-contain">
+            <div class="mt-4 text-center">
+                <a id="modalWhatsappBtn" href="#" 
+                   class="bg-green-500 hover:bg-green-600 text-white px-6 py-2 rounded-full font-semibold inline-flex items-center">
+                    <i class="fab fa-whatsapp mr-2"></i> Consultar no WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-bold">Souza e Miranda</h3>
+                    <p class="text-orange-300">Móveis Novos e Usados</p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-white hover:text-orange-300 text-xl">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="text-white hover:text-amber-300 text-xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/554899146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20seus%20móveis" 
+                       class="text-white hover:text-orange-300 text-xl">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-6 pt-6 text-center text-gray-400">
+                <p>&copy; 2025 Souza e Miranda Móveis Novos e Usados. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Modal functions
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const whatsappBtn = document.getElementById('modalWhatsappBtn');
+            
+            modalImage.src = imageSrc;
+            whatsappBtn.href = `https://wa.me/5548991146891?text=Olá%20Souza%20e%20Miranda,%20gostaria%20de%20informações%20sobre%20este%20móvel%20(foto:%20${encodeURIComponent(imageSrc)})`;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modal when clicking outside the image
+        document.getElementById('imageModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
